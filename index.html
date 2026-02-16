@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="JusticeByte bouwt snelle, moderne websites voor kleine bedrijven. NL/EN. Snel live, strak design, betrouwbare support." />
+  <title>JusticeByte — Websites for Small Businesses (NL/EN)</title>
+
+  <style>
+  :root{
+    /* Matte technical palette */
+    --bg:#f5f7fb;          /* page background */
+    --panel:#ffffff;       /* cards */
+    --panel2:#f0f4ff;      /* subtle panels */
+    --text:#0b1220;        /* main text */
+    --muted:#475569;       /* muted text */
+    --brand:#2563eb;       /* technical blue */
+    --brand2:#16a34a;      /* matte green */
+    --line:rgba(2,6,23,.10);
+    --shadow: 0 10px 28px rgba(2,6,23,.08);
+    --radius: 18px;
+    --max: 1120px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    background:
+      radial-gradient(900px 500px at 12% 0%, rgba(37,99,235,.10), transparent 60%),
+      radial-gradient(800px 520px at 88% 18%, rgba(22,163,74,.08), transparent 55%),
+      linear-gradient(180deg, #f7f9ff 0%, var(--bg) 55%, #f4f7ff 100%);
+    color:var(--text);
+    line-height:1.5;
+  }
+
+  a{color:inherit}
+  .wrap{max-width:var(--max); margin:0 auto; padding:24px;}
+
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter: blur(10px);
+    background: rgba(245,247,251,.85);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; padding:14px 24px; max-width:var(--max); margin:0 auto;
+  }
+
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
+
+  .logo{
+    width:38px; height:38px; border-radius:12px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
+    box-shadow: 0 10px 22px rgba(37,99,235,.12);
+    display:grid; place-items:center;
+    font-weight:900; letter-spacing:.5px;
+    color:#ffffff;
+  }
+
+  nav{display:flex; gap:16px; align-items:center}
+  nav a{
+    text-decoration:none;
+    color:var(--muted);
+    font-size:14px;
+    padding:8px 10px;
+    border-radius:10px;
+  }
+  nav a:hover{background:rgba(2,6,23,.04); color:var(--text)}
+  .right{display:flex; align-items:center; gap:10px}
+
+  .btn{
+    border:1px solid var(--line);
+    background:rgba(2,6,23,.02);
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{background:rgba(2,6,23,.05)}
+
+  .btn.primary{
+    border:1px solid rgba(37,99,235,.18);
+    background: linear-gradient(135deg, rgba(37,99,235,.95) 0%, rgba(22,163,74,.92) 100%);
+    color:#ffffff;
+    box-shadow: 0 12px 22px rgba(37,99,235,.14);
+  }
+  .btn.primary:hover{filter:brightness(1.03)}
+
+  .btn.small{padding:9px 12px; font-size:13px}
+
+  .pill{
+    border:1px solid var(--line);
+    padding:7px 10px;
+    border-radius:999px;
+    color:var(--muted);
+    font-size:12px;
+    display:inline-flex; gap:8px; align-items:center;
+    background: rgba(2,6,23,.02);
+  }
+  .dot{
+    width:8px; height:8px; border-radius:999px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
+  }
+
+  header.hero{padding:44px 0 22px}
+  .grid-hero{
+    display:grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap:18px;
+    align-items:stretch;
+  }
+  @media (max-width: 920px){
+    .grid-hero{grid-template-columns:1fr}
+    nav{display:none}
+  }
+
+  .card{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-main{padding:26px}
+  h1{
+    margin:12px 0 10px;
+    font-size:44px;
+    line-height:1.08;
+    letter-spacing:-.8px;
+  }
+  @media (max-width: 520px){ h1{font-size:36px} }
+  .lead{color:var(--muted); font-size:16px; margin:0 0 18px}
+
+  .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+
+  .hero-list{display:grid; gap:10px; margin-top:18px;}
+  .hero-item{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:12px 12px;
+    border-radius:14px;
+    background: rgba(37,99,235,.03);
+    border:1px solid rgba(2,6,23,.08);
+  }
+  .check{
+    width:22px; height:22px; border-radius:8px;
+    display:grid; place-items:center;
+    background: rgba(22,163,74,.10);
+    border:1px solid rgba(22,163,74,.22);
+    flex:0 0 auto;
+    margin-top:1px;
+    color: #0b1220;
+    font-weight:900;
+  }
+
+  .hero-side{padding:22px}
+
+  .stat{
+    display:grid; gap:8px;
+    padding:16px;
+    border-radius:16px;
+    background: rgba(2,6,23,.02);
+    border:1px solid rgba(2,6,23,.08);
+    margin-bottom:12px;
+  }
+  .stat .big{font-size:22px; font-weight:900}
+  .stat .small{font-size:13px; color:var(--muted)}
+  .divider{height:1px; background:var(--line); margin:18px 0}
+
+  section{padding:28px 0}
+  .section-title{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+    margin-bottom:14px;
+  }
+  h2{margin:0; font-size:26px; letter-spacing:-.3px;}
+  .sub{margin:0; color:var(--muted); font-size:14px}
+
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+  }
+  @media (max-width: 920px){ .cards{grid-template-columns:1fr} }
+
+  .tile{padding:18px}
+  .tile h3{margin:0 0 6px; font-size:18px}
+  .tile p{margin:0; color:var(--muted); font-size:14px}
+
+  .icon{
+    width:38px; height:38px; border-radius:14px;
+    background: rgba(37,99,235,.08);
+    border:1px solid rgba(37,99,235,.18);
+    display:grid; place-items:center;
+    margin-bottom:10px;
+  }
+
+  .pricing{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+  }
+  @media (max-width: 920px){ .pricing{grid-template-columns:1fr} }
+
+  .price-card{padding:18px; position:relative; overflow:hidden}
+
+  .badge{
+    position:absolute; top:14px; right:14px;
+    font-size:12px; padding:6px 10px; border-radius:999px;
+    background: rgba(22,163,74,.10);
+    border:1px solid rgba(22,163,74,.22);
+    color: var(--text);
+  }
+  .price{
+    font-size:34px; font-weight:950; letter-spacing:-.8px; margin:8px 0 6px
+  }
+  .per{font-size:13px; color:var(--muted); margin:0 0 14px}
+
+  ul{margin:0; padding-left:18px; color:var(--muted)}
+  li{margin:7px 0}
+  .price-actions{margin-top:14px}
+
+  .portfolio{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+  }
+  @media (max-width: 920px){ .portfolio{grid-template-columns:1fr} }
+
+  .project{padding:16px; display:grid; gap:10px;}
+  .thumb{
+    height:140px; border-radius:14px;
+    border:1px solid rgba(2,6,23,.08);
+    background:
+      linear-gradient(135deg, rgba(37,99,235,.16), rgba(22,163,74,.12)),
+      radial-gradient(600px 200px at 20% 30%, rgba(2,6,23,.06), transparent 60%);
+  }
+  .project small{color:var(--muted)}
+  .project h3{margin:0}
+  .project a{color:var(--text); text-decoration:none}
+  .project a:hover{text-decoration:underline}
+
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:14px;
+    align-items:start;
+  }
+  @media (max-width: 920px){ .contact-grid{grid-template-columns:1fr} }
+  .contact-card{padding:18px}
+
+  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+  input, textarea, select{
+    width:100%;
+    padding:12px 12px;
+    border-radius:12px;
+    border:1px solid rgba(2,6,23,.12);
+    background: rgba(255,255,255,.90);
+    color: var(--text);
+    outline:none;
+  }
+  input:focus, textarea:focus, select:focus{
+    border-color: rgba(37,99,235,.50);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+  textarea{min-height:120px; resize:vertical}
+
+  .fine{font-size:12px; color:var(--muted); margin-top:10px}
+
+  footer{
+    padding:22px 0 34px;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+  .kbd{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size:12px; padding:2px 8px; border:1px solid var(--line);
+    border-radius:8px; background: rgba(2,6,23,.03);
+    color: var(--text);
+  }
+</style>
+
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="inner">
+      <a class="brand" href="#top" aria-label="JusticeByte home">
+        <div class="logo">JB</div>
+        <div>
+          <div style="font-weight:900; letter-spacing:.2px">JusticeByte</div>
+          <div style="font-size:12px; color:var(--muted)" data-i18n="top_sub">Websites voor kleine bedrijven</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#pricing" data-i18n="nav_pricing">Prijzen</a>
+        <a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="right">
+        <button id="langBtn" class="btn small" type="button" aria-label="Switch language">
+          <span class="kbd" id="langLabel">NL</span>
+          <span data-i18n="lang_switch">English</span>
+        </button>
+        <a class="btn primary" href="#contact" data-i18n="nav_quote">Offerte</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="wrap">
+    <header class="hero">
+      <div class="grid-hero">
+        <div class="card hero-main">
+          <span class="pill"><span class="dot"></span><span data-i18n="pill">Snel live • Strak design • Betrouwbaar</span></span>
+          <h1 data-i18n="h1">Professionele websites voor kleine bedrijven.</h1>
+          <p class="lead" data-i18n="lead">
+            JusticeByte bouwt snelle, moderne websites die klanten laten bellen, appen en boeken — NL of EN, volledig mobiel-vriendelijk.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="#contact" data-i18n="cta_quote">Vraag een offerte</a>
+            <a class="btn" id="waBtn" href="https://wa.me/31XXXXXXXXX?text=Hi%20JusticeByte!%20Ik%20wil%20graag%20een%20website." target="_blank" rel="noopener" data-i18n="cta_whatsapp">
+              WhatsApp
+            </a>
+            <a class="btn" href="#pricing" data-i18n="cta_prices">Bekijk prijzen</a>
+          </div>
+
+          <div class="hero-list">
+            <div class="hero-item">
+              <div class="check">✓</div>
+              <div>
+                <div style="font-weight:700" data-i18n="b1_t">Snel & veilig</div>
+                <div style="color:var(--muted); font-size:14px" data-i18n="b1_s">Gehost op Netlify, razendsnel laden, SSL standaard.</div>
+              </div>
+            </div>
+            <div class="hero-item">
+              <div class="check">✓</div>
+              <div>
+                <div style="font-weight:700" data-i18n="b2_t">Duidelijke afspraken</div>
+                <div style="color:var(--muted); font-size:14px" data-i18n="b2_s">Vaste pakketten, heldere scope, geen verrassingen.</div>
+              </div>
+            </div>
+            <div class="hero-item">
+              <div class="check">✓</div>
+              <div>
+                <div style="font-weight:700" data-i18n="b3_t">Support-minded</div>
+                <div style="color:var(--muted); font-size:14px" data-i18n="b3_s">IT-support achtergrond: snel oplossen, goed communiceren.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card hero-side">
+          <div class="stat">
+            <div class="big" data-i18n="s1_big">3–10 dagen</div>
+            <div class="small" data-i18n="s1_small">typische doorlooptijd</div>
+          </div>
+          <div class="stat">
+            <div class="big" data-i18n="s2_big">NL & EN</div>
+            <div class="small" data-i18n="s2_small">meertalige sites mogelijk</div>
+          </div>
+          <div class="stat">
+            <div class="big" data-i18n="s3_big">Snel & modern</div>
+            <div class="small" data-i18n="s3_small">performance + conversion focus</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="sub" data-i18n="side_note">
+            Tip: vervang de WhatsApp-link bovenaan en voeg je e-mail toe in de contactsectie.
+          </p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+            <a class="btn" href="#portfolio" data-i18n="cta_see_work">Bekijk werk</a>
+            <a class="btn" href="#services" data-i18n="cta_how">Hoe werkt het?</a>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="services">
+      <div class="section-title">
+        <div>
+          <h2 data-i18n="services_h">Services</h2>
+          <p class="sub" data-i18n="services_s">Alles wat je nodig hebt om professioneel online te staan.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card tile">
+          <div class="icon">⚡</div>
+          <h3 data-i18n="sv1_t">Snelle website</h3>
+          <p data-i18n="sv1_s">Performance-first: snel laden, mobiel perfect, helder design.</p>
+        </div>
+        <div class="card tile">
+          <div class="icon">🔎</div>
+          <h3 data-i18n="sv2_t">SEO basics</h3>
+          <p data-i18n="sv2_s">Titels, meta, structuur en snelheid — goede basis om gevonden te worden.</p>
+        </div>
+        <div class="card tile">
+          <div class="icon">🛠️</div>
+          <h3 data-i18n="sv3_t">Support & updates</h3>
+          <p data-i18n="sv3_s">Maandelijkse onderhoudsopties voor edits, verbeteringen en rust.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-title">
+        <div>
+          <h2 data-i18n="pricing_h">Prijzen</h2>
+          <p class="sub" data-i18n="pricing_s">Duidelijke pakketten. Geen verrassingen.</p>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="card price-card">
+          <h3 data-i18n="p1_t">Starter (One-page)</h3>
+          <div class="price">€399</div>
+          <p class="per" data-i18n="p1_sub">Ideaal voor zzp’ers en snelle lancering.</p>
+          <ul>
+            <li data-i18n="p1_b1">1 pagina met secties (diensten, over, reviews, contact)</li>
+            <li data-i18n="p1_b2">WhatsApp knop + contactformulier</li>
+            <li data-i18n="p1_b3">Basis SEO + domein koppeling</li>
+            <li data-i18n="p1_b4">Netlify hosting + SSL</li>
+          </ul>
+          <div class="price-actions">
+            <a class="btn primary" href="#contact" data-i18n="p_cta">Starten</a>
+          </div>
+        </div>
+
+        <div class="card price-card">
+          <span class="badge" data-i18n="popular">Meest gekozen</span>
+          <h3 data-i18n="p2_t">Business (5 pages)</h3>
+          <div class="price">€899</div>
+          <p class="per" data-i18n="p2_sub">Voor bedrijven met meerdere diensten.</p>
+          <ul>
+            <li data-i18n="p2_b1">Tot 5 pagina’s + navigatie</li>
+            <li data-i18n="p2_b2">SEO basics per pagina</li>
+            <li data-i18n="p2_b3">Analytics (GA4) + basis cookie melding</li>
+            <li data-i18n="p2_b4">Contactformulier + WhatsApp</li>
+          </ul>
+          <div class="price-actions">
+            <a class="btn primary" href="#contact" data-i18n="p_cta">Starten</a>
+          </div>
+        </div>
+
+        <div class="card price-card">
+          <h3 data-i18n="p3_t">Pro (Custom)</h3>
+          <div class="price" data-i18n="p3_price">Vanaf €1.499</div>
+          <p class="per" data-i18n="p3_sub">Complexe wensen & integraties.</p>
+          <ul>
+            <li data-i18n="p3_b1">Meertalig (NL/EN) of extra talen</li>
+            <li data-i18n="p3_b2">Blog/CMS, booking, formulieren op maat</li>
+            <li data-i18n="p3_b3">Integraties (bijv. Calendly, Mailchimp)</li>
+            <li data-i18n="p3_b4">Maatwerk design + advies</li>
+          </ul>
+          <div class="price-actions">
+            <a class="btn primary" href="#contact" data-i18n="p_cta">Starten</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="fine" data-i18n="pricing_note">
+        * Prijzen zijn richtlijnen. Definitieve prijs hangt af van content, deadline en extra integraties.
+      </p>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-title">
+        <div>
+          <h2 data-i18n="port_h">Portfolio</h2>
+          <p class="sub" data-i18n="port_s">Voorbeelden.</p>
+        </div>
+      </div>
+
+      <div class="portfolio">
+        <div class="card project">
+          <div class="thumb" aria-hidden="true"></div>
+          <small data-i18n="demo1_tag">Demo — Barber / Kapsalon</small>
+          <h3><a href="#" onclick="return false;" data-i18n="demo1_name">FreshFade</a></h3>
+          <div class="sub" data-i18n="demo1_desc">One-page + WhatsApp + openingstijden + locatie.</div>
+        </div>
+
+        <div class="card project">
+          <div class="thumb" aria-hidden="true"></div>
+          <small data-i18n="demo2_tag">Demo — Schoonmaakbedrijf</small>
+          <h3><a href="#" onclick="return false;" data-i18n="demo2_name">CleanSpark</a></h3>
+          <div class="sub" data-i18n="demo2_desc">5 pagina’s, diensten, offerteformulier, SEO basics.</div>
+        </div>
+
+        <div class="card project">
+          <div class="thumb" aria-hidden="true"></div>
+          <small data-i18n="demo3_tag">Demo — Bouw / Renovatie</small>
+          <h3><a href="#" onclick="return false;" data-i18n="demo3_name">SolidBuild</a></h3>
+          <div class="sub" data-i18n="demo3_desc">Projectgalerij, testimonials, CTA’s voor offerte.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <div>
+          <h2 data-i18n="contact_h">Contact</h2>
+          <p class="sub" data-i18n="contact_s">Vertel kort wat je nodig hebt. Ik reageer snel.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <!-- Netlify Forms: works after deploying to Netlify -->
+          <form name="contact" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="contact" />
+            <label for="name" data-i18n="f_name">Naam</label>
+            <input id="name" name="name" type="text" placeholder="Jouw naam" required />
+
+            <label for="email" data-i18n="f_email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="naam@bedrijf.nl" required />
+
+            <label for="package" data-i18n="f_package">Pakket</label>
+            <select id="package" name="package">
+              <option>Starter (One-page)</option>
+              <option>Business (5 pages)</option>
+              <option>Pro (Custom)</option>
+            </select>
+
+            <label for="message" data-i18n="f_message">Bericht</label>
+            <textarea id="message" name="message" placeholder="Wat voor website wil je? Welke pagina’s, stijl, deadline, voorbeelden…"></textarea>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px">
+              <button class="btn primary" type="submit" data-i18n="f_send">Versturen</button>
+              <a class="btn" id="waBtn2" href="https://wa.me/31XXXXXXXXX?text=Hi%20JusticeByte!%20Ik%20wil%20graag%20een%20website." target="_blank" rel="noopener">
+                <span data-i18n="f_whatsapp">WhatsApp</span>
+              </a>
+              <a class="btn" href="mailto:hello@justicebyte.nl?subject=Website%20aanvraag%20-%20JusticeByte" data-i18n="f_emailme">Mail mij</a>
+            </div>
+
+            <p class="fine" data-i18n="f_note">
+              Netlify tip: na deploy werkt dit formulier automatisch (Netlify Forms).
+            </p>
+          </form>
+        </div>
+
+        <div class="card contact-card">
+          <h3 style="margin:0 0 8px" data-i18n="contact_side_h">Wat ik van je nodig heb</h3>
+          <ul>
+            <li data-i18n="need1">Bedrijfsnaam + wat je precies aanbiedt</li>
+            <li data-i18n="need2">Voorbeeldsites die je mooi vindt (2–3 links)</li>
+            <li data-i18n="need3">Tekst & foto’s (of ik help met structuur)</li>
+            <li data-i18n="need4">Domeinnaam (als je die al hebt)</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <h3 style="margin:0 0 8px" data-i18n="contact_side_h2">Werkwijze</h3>
+          <ol style="margin:0; padding-left:18px; color:var(--muted)">
+            <li data-i18n="step1">Korte intake (15 min)</li>
+            <li data-i18n="step2">Preview binnen 48 uur (basis layout)</li>
+            <li data-i18n="step3">Feedback → live zetten</li>
+          </ol>
+
+          <p class="fine" data-i18n="contact_side_note">
+            Wil je internationaal? Geen probleem — ik werk ook volledig remote (EN).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-row">
+        <div>© <span id="year"></span> <strong>JusticeByte</strong> — <span data-i18n="footer_tag">Websites for small businesses</span></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <span class="pill"><span class="dot"></span><span data-i18n="footer_note">Built with HTML/CSS • Hosted on Netlify</span></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // --- Simple i18n (NL/EN) ---
+    const dict = {
+      nl: {
+        top_sub: "Websites voor kleine bedrijven",
+        lang_switch: "English",
+        nav_services: "Services",
+        nav_pricing: "Prijzen",
+        nav_portfolio: "Portfolio",
+        nav_contact: "Contact",
+        nav_quote: "Offerte",
+
+        pill: "Snel live • Strak design • Betrouwbaar",
+        h1: "Professionele websites voor kleine bedrijven.",
+        lead: "JusticeByte bouwt snelle, moderne websites die klanten laten bellen, appen en boeken — NL of EN, volledig mobiel-vriendelijk.",
+        cta_quote: "Vraag een offerte",
+        cta_whatsapp: "WhatsApp",
+        cta_prices: "Bekijk prijzen",
+        cta_see_work: "Bekijk werk",
+        cta_how: "Hoe werkt het?",
+        b1_t: "Snel & veilig",
+        b1_s: "Gehost op Netlify, razendsnel laden, SSL standaard.",
+        b2_t: "Duidelijke afspraken",
+        b2_s: "Vaste pakketten, heldere scope, geen verrassingen.",
+        b3_t: "Support-minded",
+        b3_s: "IT-support achtergrond: snel oplossen, goed communiceren.",
+        s1_big: "3–10 dagen",
+        s1_small: "typische doorlooptijd",
+        s2_big: "NL & EN",
+        s2_small: "meertalige sites mogelijk",
+        s3_big: "Snel & modern",
+        s3_small: "performance + conversion focus",
+        side_note: "Tip: vervang de WhatsApp-link bovenaan en voeg je e-mail toe in de contactsectie.",
+
+        services_h: "Services",
+        services_s: "Alles wat je nodig hebt om professioneel online te staan.",
+        sv1_t: "Snelle website",
+        sv1_s: "Performance-first: snel laden, mobiel perfect, helder design.",
+        sv2_t: "SEO basics",
+        sv2_s: "Titels, meta, structuur en snelheid — goede basis om gevonden te worden.",
+        sv3_t: "Support & updates",
+        sv3_s: "Maandelijkse onderhoudsopties voor edits, verbeteringen en rust.",
+
+        pricing_h: "Prijzen",
+        pricing_s: "Duidelijke pakketten. Geen verrassingen.",
+        p1_t: "Starter (One-page)",
+        p1_sub: "Ideaal voor zzp’ers en snelle lancering.",
+        p1_b1: "1 pagina met secties (diensten, over, reviews, contact)",
+        p1_b2: "WhatsApp knop + contactformulier",
+        p1_b3: "Basis SEO + domein koppeling",
+        p1_b4: "Netlify hosting + SSL",
+        popular: "Meest gekozen",
+        p2_t: "Business (5 pages)",
+        p2_sub: "Voor bedrijven met meerdere diensten.",
+        p2_b1: "Tot 5 pagina’s + navigatie",
+        p2_b2: "SEO basics per pagina",
+        p2_b3: "Analytics (GA4) + basis cookie melding",
+        p2_b4: "Contactformulier + WhatsApp",
+        p3_t: "Pro (Custom)",
+        p3_price: "Vanaf €1.499",
+        p3_sub: "Complexe wensen & integraties.",
+        p3_b1: "Meertalig (NL/EN) of extra talen",
+        p3_b2: "Blog/CMS, booking, formulieren op maat",
+        p3_b3: "Integraties (bijv. Calendly, Mailchimp)",
+        p3_b4: "Maatwerk design + advies",
+        p_cta: "Starten",
+        pricing_note: "* Prijzen zijn richtlijnen. Definitieve prijs hangt af van content, deadline en extra integraties.",
+
+        port_h: "Portfolio",
+        port_s: "Voorbeelden (vul later aan met echte projecten).",
+        demo1_tag: "Demo — Barber / Kapsalon",
+        demo1_name: "FreshFade",
+        demo1_desc: "One-page + WhatsApp + openingstijden + locatie.",
+        demo2_tag: "Demo — Schoonmaakbedrijf",
+        demo2_name: "CleanSpark",
+        demo2_desc: "5 pagina’s, diensten, offerteformulier, SEO basics.",
+        demo3_tag: "Demo — Bouw / Renovatie",
+        demo3_name: "SolidBuild",
+        demo3_desc: "Projectgalerij, testimonials, CTA’s voor offerte.",
+
+        contact_h: "Contact",
+        contact_s: "Vertel kort wat je nodig hebt. Ik reageer snel.",
+        f_name: "Naam",
+        f_email: "E-mail",
+        f_package: "Pakket",
+        f_message: "Bericht",
+        f_send: "Versturen",
+        f_whatsapp: "WhatsApp",
+        f_emailme: "Mail mij",
+        f_note: "Netlify tip: na deploy werkt dit formulier automatisch (Netlify Forms).",
+        contact_side_h: "Wat ik van je nodig heb",
+        need1: "Bedrijfsnaam + wat je precies aanbiedt",
+        need2: "Voorbeeldsites die je mooi vindt (2–3 links)",
+        need3: "Tekst & foto’s (of ik help met structuur)",
+        need4: "Domeinnaam (als je die al hebt)",
+        contact_side_h2: "Werkwijze",
+        step1: "Korte intake (15 min)",
+        step2: "Preview binnen 48 uur (basis layout)",
+        step3: "Feedback → live zetten",
+        contact_side_note: "Wil je internationaal? Geen probleem — ik werk ook volledig remote (EN).",
+        footer_tag: "Websites voor kleine bedrijven",
+        footer_note: "Built with HTML/CSS • Hosted on Netlify"
+      },
+      en: {
+        top_sub: "Websites for small businesses",
+        lang_switch: "Nederlands",
+        nav_services: "Services",
+        nav_pricing: "Pricing",
+        nav_portfolio: "Portfolio",
+        nav_contact: "Contact",
+        nav_quote: "Get a quote",
+
+        pill: "Fast launch • Clean design • Reliable support",
+        h1: "Professional websites for small businesses.",
+        lead: "JusticeByte builds fast, modern websites that turn visitors into calls, WhatsApp messages, and bookings — in Dutch or English.",
+        cta_quote: "Request a quote",
+        cta_whatsapp: "WhatsApp",
+        cta_prices: "See pricing",
+        cta_see_work: "See work",
+        cta_how: "How it works",
+        b1_t: "Fast & secure",
+        b1_s: "Hosted on Netlify, fast loading, SSL by default.",
+        b2_t: "Clear scope",
+        b2_s: "Fixed packages, clear deliverables, no surprises.",
+        b3_t: "Support-minded",
+        b3_s: "IT support background: fast troubleshooting, clear communication.",
+        s1_big: "3–10 days",
+        s1_small: "typical turnaround",
+        s2_big: "NL & EN",
+        s2_small: "bilingual sites available",
+        s3_big: "Fast & modern",
+        s3_small: "performance + conversion focus",
+        side_note: "Tip: replace the WhatsApp link at the top and add your email in the contact section.",
+
+        services_h: "Services",
+        services_s: "Everything you need to look professional online.",
+        sv1_t: "Fast website",
+        sv1_s: "Performance-first: fast loading, mobile-perfect, clean design.",
+        sv2_t: "SEO basics",
+        sv2_s: "Titles, meta, structure and speed — a strong base to be found.",
+        sv3_t: "Support & updates",
+        sv3_s: "Monthly maintenance options for edits, improvements and peace of mind.",
+
+        pricing_h: "Pricing",
+        pricing_s: "Clear packages. No surprises.",
+        p1_t: "Starter (One-page)",
+        p1_sub: "Perfect for quick launches and freelancers.",
+        p1_b1: "1 page with sections (services, about, reviews, contact)",
+        p1_b2: "WhatsApp button + contact form",
+        p1_b3: "Basic SEO + custom domain setup",
+        p1_b4: "Netlify hosting + SSL",
+        popular: "Most popular",
+        p2_t: "Business (5 pages)",
+        p2_sub: "For companies with multiple services.",
+        p2_b1: "Up to 5 pages + navigation",
+        p2_b2: "SEO basics per page",
+        p2_b3: "Analytics (GA4) + basic cookie notice",
+        p2_b4: "Contact form + WhatsApp",
+        p3_t: "Pro (Custom)",
+        p3_price: "From €1,499",
+        p3_sub: "Complex needs & integrations.",
+        p3_b1: "Bilingual (NL/EN) or extra languages",
+        p3_b2: "Blog/CMS, booking, custom forms",
+        p3_b3: "Integrations (e.g., Calendly, Mailchimp)",
+        p3_b4: "Custom design + advice",
+        p_cta: "Get started",
+        pricing_note: "* Pricing is indicative. Final price depends on content, deadline, and integrations.",
+
+        port_h: "Portfolio",
+        port_s: "Examples (replace later with real projects).",
+        demo1_tag: "Demo — Barber shop",
+        demo1_name: "FreshFade",
+        demo1_desc: "One-page + WhatsApp + opening hours + location.",
+        demo2_tag: "Demo — Cleaning company",
+        demo2_name: "CleanSpark",
+        demo2_desc: "5 pages, services, quote form, SEO basics.",
+        demo3_tag: "Demo — Construction / Renovation",
+        demo3_name: "SolidBuild",
+        demo3_desc: "Project gallery, testimonials, quote CTAs.",
+
+        contact_h: "Contact",
+        contact_s: "Tell me what you need — I reply quickly.",
+        f_name: "Name",
+        f_email: "Email",
+        f_package: "Package",
+        f_message: "Message",
+        f_send: "Send",
+        f_whatsapp: "WhatsApp",
+        f_emailme: "Email me",
+        f_note: "Netlify tip: after deploy, this form works automatically (Netlify Forms).",
+        contact_side_h: "What I need from you",
+        need1: "Business name + what you offer",
+        need2: "2–3 websites you like (links)",
+        need3: "Text & photos (or I can help with structure)",
+        need4: "Your domain (if you already have one)",
+        contact_side_h2: "Process",
+        step1: "Quick intake (15 min)",
+        step2: "Preview within 48 hours (base layout)",
+        step3: "Feedback → go live",
+        contact_side_note: "Want to go international? No problem — I also work fully remote (EN).",
+        footer_tag: "Websites for small businesses",
+        footer_note: "Built with HTML/CSS • Hosted on Netlify"
+      }
+    };
+
+    const yearEl = document.getElementById("year");
+    yearEl.textContent = new Date().getFullYear();
+
+    const langBtn = document.getElementById("langBtn");
+    const langLabel = document.getElementById("langLabel");
+
+    function applyLang(lang){
+      document.documentElement.lang = lang;
+      langLabel.textContent = lang.toUpperCase();
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang] && dict[lang][key]) el.textContent = dict[lang][key];
+      });
+
+      // Update WhatsApp default text (optional)
+      const waText = lang === "nl"
+        ? "Hi JusticeByte! Ik wil graag een website."
+        : "Hi JusticeByte! I would like a website.";
+      const waUrl = "https://wa.me/31XXXXXXXXX?text=" + encodeURIComponent(waText);
+      document.getElementById("waBtn").href = waUrl;
+      document.getElementById("waBtn2").href = waUrl;
+
+      // Persist
+      localStorage.setItem("jb_lang", lang);
+    }
+
+    const saved = localStorage.getItem("jb_lang");
+    const initial = saved || "nl";
+    applyLang(initial);
+
+    langBtn.addEventListener("click", () => {
+      const current = document.documentElement.lang || "nl";
+      applyLang(current === "nl" ? "en" : "nl");
+    });
+  </script>
+</body>
+</html>
